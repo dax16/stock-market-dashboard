@@ -1,0 +1,179 @@
+/* =========================================================
+   PORTFOL/O·TRACK — Stock Market Dashboard
+   Author: Daksh Parekh
+   ========================================================= */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f1117;
+  --bg2:       #181c27;
+  --bg3:       #1e2330;
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.14);
+  --text:      #e8ecf4;
+  --muted:     #7a8399;
+  --green:     #1D9E75;
+  --green-bg:  rgba(29,158,117,0.12);
+  --red:       #D85A30;
+  --red-bg:    rgba(216,90,48,0.12);
+  --blue:      #378ADD;
+  --accent:    #2E75B6;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'IBM Plex Sans', sans-serif;
+  --radius:    10px;
+  --radius-sm: 6px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ── Layout ─────────────────────────────── */
+.dash { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; }
+
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.logo { font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: 3px; color: var(--text); }
+.logo-sub { color: var(--muted); }
+
+.top-right { display: flex; align-items: center; gap: 18px; }
+.live-pill { display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: var(--mono); color: var(--muted); letter-spacing: 1px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
+.clock { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+/* ── Ticker ─────────────────────────────── */
+.ticker-bar {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 0; margin-bottom: 20px;
+  overflow: hidden; position: relative;
+}
+.ticker-inner { display: flex; gap: 36px; white-space: nowrap; animation: scroll 30s linear infinite; }
+@keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; padding: 0 4px; }
+.t-sym { font-weight: 600; color: var(--text); }
+.t-price { color: var(--muted); }
+.t-chg.up { color: var(--green); }
+.t-chg.dn { color: var(--red); }
+
+/* ── Metric Cards ───────────────────────── */
+.metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.metric-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.metric-label { font-size: 10px; font-family: var(--mono); color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.metric-val { font-size: 24px; font-weight: 600; font-family: var(--mono); line-height: 1; color: var(--text); }
+.metric-sub { font-size: 11px; font-family: var(--mono); margin-top: 6px; }
+.metric-sub.up { color: var(--green); }
+.metric-sub.dn { color: var(--red); }
+.metric-sub.muted { color: var(--muted); }
+
+/* ── Panels ─────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1.7fr; gap: 14px; margin-bottom: 14px; }
+.bottom-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.panel {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.panel-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.panel-title { font-size: 11px; font-family: var(--mono); color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+.panel-meta { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+
+/* ── Holdings Table ─────────────────────── */
+.holdings-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.holdings-table th {
+  font-size: 10px; color: var(--muted); font-weight: 500; padding: 0 0 10px;
+  text-align: right; font-family: var(--mono); letter-spacing: .5px;
+}
+.holdings-table th.left { text-align: left; }
+.holdings-table td {
+  padding: 8px 0; border-top: 1px solid var(--border);
+  text-align: right; font-family: var(--mono); font-size: 12px; color: var(--text); vertical-align: middle;
+}
+.holdings-table td.left { text-align: left; }
+.sym-cell { display: flex; align-items: center; gap: 9px; }
+.sym-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.sym-name { font-weight: 600; font-size: 12px; color: var(--text); }
+.sym-full { font-size: 10px; color: var(--muted); margin-top: 1px; }
+.badge { font-size: 10px; padding: 2px 7px; border-radius: 4px; font-family: var(--mono); font-weight: 500; }
+.badge.up { background: var(--green-bg); color: var(--green); }
+.badge.dn { background: var(--red-bg); color: var(--red); }
+
+/* ── Stock Selector + Chart Tabs ────────── */
+.stock-selector { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.stk-btn {
+  font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent;
+  cursor: pointer; font-family: var(--mono); color: var(--muted); transition: all .15s;
+}
+.stk-btn:hover { border-color: var(--border2); color: var(--text); }
+.stk-btn.active { border-color: var(--blue); color: var(--blue); background: rgba(55,138,221,0.1); font-weight: 500; }
+
+.chart-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.ctab {
+  font-size: 11px; padding: 4px 10px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: transparent;
+  cursor: pointer; font-family: var(--mono); color: var(--muted); transition: all .15s;
+}
+.ctab:hover { border-color: var(--border2); color: var(--text); }
+.ctab.active { background: var(--bg3); border-color: var(--border2); color: var(--text); font-weight: 500; }
+
+.chart-wrap { position: relative; height: 200px; }
+.chart-wrap canvas { display: block; }
+
+/* ── Donut ───────────────────────────────── */
+.donut-wrap { position: relative; height: 190px; display: flex; align-items: center; justify-content: center; }
+.donut-center { position: absolute; text-align: center; pointer-events: none; }
+.dc-val { font-size: 19px; font-weight: 600; font-family: var(--mono); color: var(--text); }
+.dc-lbl { font-size: 10px; color: var(--muted); margin-top: 3px; font-family: var(--mono); letter-spacing: 1px; }
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.leg-sq { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── Mini Stats ─────────────────────────── */
+.mini-stat {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 0; border-bottom: 1px solid var(--border);
+}
+.mini-stat:last-child { border-bottom: none; }
+.ms-lbl { font-size: 12px; color: var(--muted); }
+.ms-val { font-size: 12px; font-weight: 500; font-family: var(--mono); color: var(--text); }
+.ms-val.up { color: var(--green); }
+.ms-val.dn { color: var(--red); }
+
+/* ── Activity ───────────────────────────── */
+.activity-section { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 14px; }
+.activity-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.activity-item:last-child { border-bottom: none; }
+.act-icon {
+  width: 30px; height: 30px; border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; font-family: var(--mono); flex-shrink: 0;
+}
+.act-icon.buy { background: var(--green-bg); color: var(--green); }
+.act-icon.sell { background: var(--red-bg); color: var(--red); }
+.act-body { flex: 1; min-width: 0; }
+.act-title { font-size: 12px; font-weight: 500; font-family: var(--mono); color: var(--text); }
+.act-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.act-amount { font-size: 12px; font-family: var(--mono); font-weight: 500; }
+.act-amount.buy { color: var(--green); }
+.act-amount.sell { color: var(--red); }
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width: 900px) {
+  .two-col, .bottom-row { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .metrics-grid { grid-template-columns: 1fr; }
+  .dash { padding: 14px 14px 30px; }
+}
